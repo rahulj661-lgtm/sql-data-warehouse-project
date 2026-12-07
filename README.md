@@ -40,5 +40,4 @@ This project is licensed under the [MIT License](LICENSE). You are free to use, 
 ## About Me
 Hi! I'm Rahul Jaswal, moving from Mechanical Engineering into Data Analytics. Over time, I realized I enjoy digging into data, spotting patterns, and building clear analytical stories more than traditional mechanical workflows. Currently, I'm sharpening my skills in SQL, Python, and dashboards through hands-on data projects and looking for Data Analyst opportunities where I can add practical value from day one.
 
-- **Customer Behavior**
-- **Product Performance**
+

@@ -13,6 +13,8 @@ The data architecture for this project follows Medallion Architecture Bronze, Si
 Bronze Layer: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database.
 Silver Layer: This layer includes data cleansing, standardization, and normalization processes to prepare data for analysis.
 Gold Layer: Houses business-ready data modeled into a star schema required for reporting and analytics.
+<img width="891" height="532" alt="Architecture drawio" src="https://github.com/user-attachments/assets/955c0f76-e22b-4f0b-9aa9-4d48ae1fda1f" />
+
 
 📖 Project Overview
 

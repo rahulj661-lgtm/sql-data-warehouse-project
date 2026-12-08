@@ -1,101 +1,62 @@
-Data Warehouse and Analytics Project
+# Data Warehouse and Analytics Project
 
-🚀 Welcome to the Data Warehouse and Analytics Project repository!
+Welcome to the **Data Warehouse and Analytics Project** repository! 🚀  
+This project demonstrates an end-to-end data warehousing and analytics solution, from ingesting raw ERP and CRM files into a structured warehouse to modeling analytical views for business insights.
 
-This project demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating actionable insights. 
-Designed as a portfolio project, it highlights industry best practices in data engineering and analytics.
-
-
-🏗️ Data Architecture
-
-The data architecture for this project follows Medallion Architecture Bronze, Silver, and Gold layers:
-![Data Architecture](docs/data_architecture.png)
-Bronze Layer: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database.
-Silver Layer: This layer includes data cleansing, standardization, and normalization processes to prepare data for analysis.
-Gold Layer: Houses business-ready data modeled into a star schema required for reporting and analytics.
-<img width="891" height="532" alt="Architecture drawio" src="https://github.com/user-attachments/assets/955c0f76-e22b-4f0b-9aa9-4d48ae1fda1f" />
-
-
-📖 Project Overview
-
-This project involves:
-Data Architecture: Designing a Modern Data Warehouse Using Medallion Architecture Bronze, Silver, and Gold layers.
-ETL Pipelines: Extracting, transforming, and loading data from source systems into the warehouse.
-Data Modeling: Developing fact and dimension tables optimized for analytical queries.
-Analytics & Reporting: Creating SQL-based reports and dashboards for actionable insights.
-🎯 This repository is an excellent resource for professionals and students looking to showcase expertise in:
-SQL Development
-Data Architect
-Data Engineering
-ETL Pipeline Developer
-Data Modeling
-Data Analytics
-
-🛠️ Important Links & Tools:
-
-Datasets: Access to the project dataset (csv files).
-SQL Server Express: Lightweight server for hosting your SQL database.
-SQL Server Management Studio (SSMS): GUI for managing and interacting with databases.
-Git Repository: Set up a GitHub account and repository to manage, version, and collaborate on your code efficiently.
-DrawIO: Design data architecture, models, flows, and diagrams.
-Notion: All-in-one tool for project management and organization.
-Notion Project Steps: Access to All Project Phases and Tasks.
-
-🚀 Project Requirements
-
-Building the Data Warehouse (Data Engineering)
-Objective
-Develop a modern data warehouse using SQL Server to consolidate sales data, enabling analytical reporting and informed decision-making.
-Specifications
-Data Sources: Import data from two source systems (ERP and CRM) provided as CSV files.
-Data Quality: Cleanse and resolve data quality issues prior to analysis.
-Integration: Combine both sources into a single, user-friendly data model designed for analytical queries.
-Scope: Focus on the latest dataset only; historization of data is not required.
-Documentation: Provide clear documentation of the data model to support both business stakeholders and analytics teams.
-
-BI: Analytics & Reporting (Data Analysis)
-Objective
-Develop SQL-based analytics to deliver detailed insights into:
-Customer Behavior
-Product Performance
-Sales Trends
-These insights empower stakeholders with key business metrics, enabling strategic decision-making.
-For more details, refer to docs/requirements.md.
-📂 Repository Structure
-```
-data-warehouse-project/
-│
-├── datasets/                           # Raw datasets used for the project (ERP and CRM data)
-│
-├── docs/                               # Project documentation and architecture details
-│   ├── etl.drawio                      # Draw.io file shows all different techniquies and methods of ETL
-│   ├── data_architecture.drawio        # Draw.io file shows the project's architecture
-│   ├── data_catalog.md                 # Catalog of datasets, including field descriptions and metadata
-│   ├── data_flow.drawio                # Draw.io file for the data flow diagram
-│   ├── data_models.drawio              # Draw.io file for data models (star schema)
-│   ├── naming-conventions.md           # Consistent naming guidelines for tables, columns, and files
-│
-├── scripts/                            # SQL scripts for ETL and transformations
-│   ├── bronze/                         # Scripts for extracting and loading raw data
-│   ├── silver/                         # Scripts for cleaning and transforming data
-│   ├── gold/                           # Scripts for creating analytical models
-│
-├── tests/                              # Test scripts and quality files
-│
-├── README.md                           # Project overview and instructions
-├── LICENSE                             # License information for the repository
-├── .gitignore                          # Files and directories to be ignored by Git
-└── requirements.txt                    # Dependencies and requirements for the project
-```
 ---
 
+## 🏗️ Data Architecture
 
-## License
+The data architecture follows **Medallion Architecture** across **Bronze**, **Silver**, and **Gold** layers:
 
-This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and share this project with proper attribution.
+<img width="891" height="532" alt="Architecture drawio" src="https://github.com/user-attachments/assets/955c0f76-e22b-4f0b-9aa9-4d48ae1fda1f" />
 
- 
-## About Me
-Hi! I'm Rahul Jaswal, moving from Mechanical Engineering into Data Analytics. Over time, I realized I enjoy digging into data, spotting patterns, and building clear analytical stories more than traditional mechanical workflows. Currently, I'm sharpening my skills in SQL, Python, and dashboards through hands-on data projects and looking for Data Analyst opportunities where I can add practical value from day one.
+* **Bronze Layer:** Stores raw data as-is from source systems, ingested from CSV files into SQL Server via automated `BULK INSERT` stored procedures.
+* **Silver Layer:** Performs data cleansing, standardization, normalization, and quality checks to prepare reliable datasets.
+* **Gold Layer:** Houses business-ready data modeled into a **Star Schema** (`dim_customers`, `dim_products`, `fact_sales`) for reporting and analytics.
 
+---
+
+## 📖 Project Overview
+
+This project covers four core stages:
+1. **Data Architecture:** Designing a modern SQL Server Data Warehouse using Medallion Architecture.
+2. **ETL Pipelines:** Extracting, transforming, and loading batch CSV data from CRM and ERP systems.
+3. **Data Modeling:** Building fact and dimension views optimized for analytical queries.
+4. **Data Quality & Validation:** Running automated test scripts to verify data integrity across layers.
+
+---
+
+## 🚀 Project Requirements & Scope
+
+* **Data Sources:** Consolidated sales, customer, and product data from two source systems (ERP and CRM) provided as CSV files.
+* **Data Quality:** Identified and resolved missing values, duplicates, and formatting inconsistencies prior to Gold-layer modeling.
+* **Integration:** Combined both sources into a single, query-friendly Star Schema model.
+* **Analytics Focus:** Structured to support reporting across **Customer Behavior**, **Product Performance**, and **Sales Trends**.
+
+---
+
+## 📂 Repository Structure
+
+```text
+sql-data-warehouse-project/
+│
+├── datasets/                           # Raw ERP and CRM CSV datasets
+├── docs/                               # Architecture diagrams, data catalog, and naming conventions
+├── scripts/
+│   ├── bronze/                         # DDL and stored procedures for raw data ingestion
+│   ├── silver/                         # Data cleansing and transformation scripts
+│   └── gold/                           # Star Schema analytical views (dimensions & facts)
+├── tests/                              # Data quality and validation scripts
+├── LICENSE                             # License information for the repository
+└── README.md                           # Project overview and instructions
+```
+## 🛡️ License
+This project is licensed under the MIT License. You are free to use, modify, and share this project with proper attribution.
+
+## 👨‍💻 About Me
+Hi! I'm Rahul Jaswal, transitioning from Mechanical Engineering into Data Analytics. Over time, I realized I enjoy digging into data, spotting patterns, and building clear analytical stories more than traditional mechanical workflows. Currently, I'm sharpening my skills in SQL, Python, and Tableau through hands-on projects and looking for Data Analyst opportunities where I can add practical value from day one.
+
+Email: rahulj661@gmail.com
+Kaggle: rahuljaswal02
 
